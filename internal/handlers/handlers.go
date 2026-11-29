@@ -17,7 +17,7 @@ func ServerHtml(w http.ResponseWriter, r *http.Request) {
 func UploadHandler(w http.ResponseWriter, r *http.Request) {
 	file, fileHeader, err := r.FormFile("myFile")
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusBadRequest)
+		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
 
@@ -29,9 +29,9 @@ func UploadHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	result := service.ConvertEncoding(string(data))
-	if result == "" {
-		http.Error(w, "file is empty", http.StatusInternalServerError)
+	result, err := service.ConvertEncoding(string(data))
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
 
